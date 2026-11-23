@@ -115,14 +115,37 @@ rectangle(10, 10, 40, 40, "red");
     restore()
 }
 
-function drawPlayer() {
+function drawPlayer(x, y) {
+    save()
+    translate(x,y)
+    rectangle(-10, 15, 8, 12, "green")
+    rectangle(2, 15, 8, 12, "green")
 
+  rectangle(-13, -5, 26, 23, "red")
 
+    rectangle(-12, 25, 12, 5, "brown")
+    rectangle(0, 25, 12, 5, "brown")
+
+    rectangle(-13, 7, 26, 4, "black")
+    rectangle(-3, 6, 6, 6, "yellow")
+
+    circle(0, -17, 13, "#ffcc99")
+
+    circle(-5, -19, 2, "black")
+    circle(5, -19, 2, "black")
+
+    circle(0, -13, 2, "orange")
+
+    rectangle(-14, -31, 28, 5, "green")
+    rectangle(-9, -43, 18, 14, "green")
+    circle(0, -44, 5, "white")
+    restore();
+}
 
 
 
     
-}
+
 
 
 function update() {
@@ -135,7 +158,7 @@ rectangle(door.x, door.y, 60, 80, door.color)
 
 // circle(player.x, player.y, player.size, player.color, player.speed)
 
-
+drawPlayer(player.x, player.y);
 
     var i = 0;
 while(i < level) { // loop för enemys övr med 1 varje level 
