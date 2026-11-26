@@ -85,6 +85,9 @@ var giftsneeded = 6
 
 var lämnaGifts = 0 
 
+var pause = false
+
+
 
 function drawEnemy(x, y) {    // function till enemy
 save()
@@ -115,7 +118,7 @@ rectangle(10, 10, 40, 40, "red");
     restore()
 }
 
-function drawPlayer(x, y) {
+function drawPlayer(x, y) {  // function till player 
     save()
     translate(x,y)
     rectangle(-10, 15, 8, 12, "green")
@@ -157,6 +160,9 @@ rectangle(door.x, door.y, 60, 80, door.color)
     if(lämnaGifts >= giftsneeded) {text(1510, 545, 12, "OPEN", "black")} else{text(1500, 545, 12, "LOCKED", "black")}  // om paketen du har lämnat är samma eller större än paket man behöver står det Open på dörren annars står det locked. 
 
 // circle(player.x, player.y, player.size, player.color, player.speed)
+
+
+if(pause == false) {
 
 drawPlayer(player.x, player.y);
 
@@ -203,14 +209,11 @@ if (lämnaGifts >= giftsneeded) {   // när du har samma eller mer gifts lämnat
 }
 
 if(door.color == "green" && distance(player.x, player.y, door.x + 10, door.y + 40) <50) { // om dörren är grön och spelaren går nära på dörren, level höjs med 1 + gifts needed för näsat nivå höjs med 2, gifts lämnade blir 0, dörren blir brun och spelaren går tillbaka till start position 
-     level = level + 1
-     giftsneeded = giftsneeded + 2
-     lämnaGifts = 0
-     door.color = "brown"
-     player.x = 500
-     player.y = 400
-
+     pause = true // spelet pausar om dörren är grön och spelaren är vid dörren
 }
+
+
+
 
 
 if(keyboard.d) {                             // du rör spelaren med wasd tangenterna
@@ -225,6 +228,23 @@ if(keyboard.w) {
 if(keyboard.s) {
     player.y = player.y + player.speed; 
 }
+
+} // pause slutar
+
+
+if( pause == true) {text(500, 300, 40, "PRESS SPACE FOR NEXT LEVEL", "white")} // om spelet är pause  så kommer den texten upp
+
+if(pause == true && keyboard.space) {   // om spelet är pause och man trycker space så ökar level med 1 gift needed med 2, dörren blir brun, och spelaren resetar och gamet är inte pause längre. 
+    level = level + 1
+     giftsneeded = giftsneeded + 2
+     lämnaGifts = 0
+     door.color = "brown"
+     player.x = 500
+     player.y = 400
+     pause = false
+}
+
+
 
 text(20, 40, 30, "Point: " + poang, "black");      // står poäng på skärmen och höjs varje gång du får ett poäng 
 
