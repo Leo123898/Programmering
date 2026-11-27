@@ -55,11 +55,11 @@
 //enemy nuddar player= gameover
 
 
-var enemies = [{x: 100, y:150, speed: 2},
-             {x: 100, y: 250, speed: 3},
-             {x: 100, y: 400, speed: 4  },
-             {x: 100, y: 550, speed: 4.5},
-             {x: 100, y: 700, speed: 5}
+var enemies = [{x: 100, y:150, speed: 2, frozen: 0},
+             {x: 100, y: 250, speed: 3, frozen: 0},
+             {x: 100, y: 400, speed: 3.5, frozen: 0  },
+             {x: 100, y: 550, speed: 4, frozen: 0},
+             {x: 100, y: 700, speed: 4.5, frozen: 0}
 ]
 
 var gifts = [ {x: 500, y: 100, },    
@@ -67,6 +67,10 @@ var gifts = [ {x: 500, y: 100, },
                 { x: 900, y: 400}, 
                 { x: 1100, y: 550}, 
                 { x: 1300, y: 700}, ]
+
+var bulletX = 0
+
+
 
 
 var door = {x: 1500, y: 500, color: "Brown"}
@@ -147,6 +151,10 @@ function drawPlayer(x, y) {  // function till player
 
 
 
+
+
+
+
     
 
 
@@ -213,7 +221,12 @@ if(door.color == "green" && distance(player.x, player.y, door.x + 10, door.y + 4
 }
 
 
+if(keyboard.e) {
+    bulletX = player.x + 20} 
 
+
+bulletX = bulletX +5
+circle(bulletX, player.x + 20)      
 
 
 if(keyboard.d) {                             // du rör spelaren med wasd tangenterna
