@@ -98,8 +98,8 @@ var antalSkott = 0
 function drawEnemy(x, y, färg) {    // function till enemy
 save()
 translate(x, y)
-circle(10, 10, 20, "färg"); 
-circle(10, -25, 16, "färg");
+circle(10, 10, 20, färg); 
+circle(10, -25, 16, färg);
 circle(5, -28, 3, "black");
 circle(15, -28, 3, "black");
 circle(10, -22, 3, "orange");
@@ -250,7 +250,7 @@ while(i < level) { // loop för enemys övr med 1 varje level
     drawEnemy(enemies[i].x, enemies[i].y);
 
 if (enemies[i].frozen > 0) {
-    drawEnemy(enemies[i].x, enemies[i].y, "blue");
+    drawEnemy(enemies[i].x, enemies[i].y, "#3ABAE3");
 } else {
     drawEnemy(enemies[i].x, enemies[i].y, "white");
 }
