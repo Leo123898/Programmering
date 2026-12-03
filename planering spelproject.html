@@ -90,6 +90,12 @@ var lämnaGifts = 0
 
 var pause = false
 
+var skott = {
+    x: player.x,
+    y: player.y,
+    speed: 1
+   
+}
 
 function drawEnemy(x, y) {    // function till enemy
 save()
@@ -171,6 +177,13 @@ rectangle(door.x, door.y, 60, 80, door.color)
 if(pause == false) {
 
 drawPlayer(player.x, player.y);
+
+
+
+if (mouse.left) {
+   circle(player.x, player.y, 10, "White")
+}
+
 
 
 
