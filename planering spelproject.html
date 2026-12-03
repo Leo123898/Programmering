@@ -93,9 +93,14 @@ var pause = false
 var skott = {
     x: player.x,
     y: player.y,
-    speed: 1
+    speed: 5,
+    skjuten: false
    
 }
+
+var antalSkott = 0
+
+
 
 function drawEnemy(x, y) {    // function till enemy
 save()
@@ -180,9 +185,12 @@ drawPlayer(player.x, player.y);
 
 
 
-if (mouse.left) {
-   circle(player.x, player.y, 10, "White")
+
+if (antalSkott > 0 && mouse.left) {
+    antalSkott = antalSkott - 1;
 }
+
+text(20, 120, 30, "Skott:" + antalSkott, "black");
 
 
 
@@ -222,7 +230,9 @@ for (var j = 0; j < gifts.length; j++) {    // loop för gifts + när man tar up
     drawGift(gifts[j].x, gifts[j].y )
 if (distance(player.x, player.y, gifts[j].x + 30, gifts[j].y + 30) < 30) {
     collectedGifts = collectedGifts + 1 
-
+if (random(1, 4) == 1) {
+    antalSkott = antalSkott + 1;
+}
         gifts[j].x = random(20, totalWidth - 20);
         gifts[j].y = random(20, totalHeight - 20); }
 
@@ -239,7 +249,30 @@ if(door.color == "green" && distance(player.x, player.y, door.x + 10, door.y + 4
      pause = true // spelet pausar om dörren är grön och spelaren är vid dörren
 }
 
-     
+
+if (mouse.left && antalSkott > 0 && skott.skjuten == false) {
+    skott.x = player.x;
+    skott.y = player.y;
+    skott.skjuten = true;
+    antalSkott = antalSkott - 1;
+}
+
+if (skott.skjuten == true) {
+    if (skott.x < mouse.x) {
+        skott.x = skott.x + skott.speed;
+    }
+    if (skott.x > mouse.x) {
+        skott.x = skott.x - skott.speed;
+    }
+    if (skott.y < mouse.y) {
+        skott.y = skott.y + skott.speed;
+    }
+    if (skott.y > mouse.y) {
+        skott.y = skott.y - skott.speed;
+    }
+
+    circle(skott.x, skott.y, 10, "white");
+}
 
 
 if(keyboard.d) {                             // du rör spelaren med wasd tangenterna
@@ -275,11 +308,11 @@ if(pause == true && keyboard.space) {   // om spelet är pause och man trycker s
 
 
 
-text(20, 40, 30, "Point: " + poang, "black");      // står poäng på skärmen och höjs varje gång du får ett poäng 
+text(20, 40, 30, "Point:" + poang, "black");      // står poäng på skärmen och höjs varje gång du får ett poäng 
 
 text(20, 80, 30, "Gifts:" + collectedGifts, "Black" ) // står gifts och Höjs varje gång du tar upp en gift
 
-text(20, 120, 30, "Level: " + level, "black");
+text(650, 120, 50, "Level:" + level, "black");
 
 text(1490, 470, 25, lämnaGifts +"/" + giftsneeded, "black")     // står / och antal gifts lämnade på vänster sidan och hur många du behöver på höger sidan.
 
