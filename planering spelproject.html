@@ -90,23 +90,16 @@ var lämnaGifts = 0
 
 var pause = false
 
-var skott = {
-    x: player.x,
-    y: player.y,
-    speed: 5,
-    skjuten: false
-   
-}
-
+var kulor = []
+var skjuttid = 0
 var antalSkott = 0
 
 
-
-function drawEnemy(x, y) {    // function till enemy
+function drawEnemy(x, y, färg) {    // function till enemy
 save()
 translate(x, y)
-circle(10, 10, 20, "white"); 
-circle(10, -25, 16, "white");
+circle(10, 10, 20, "färg"); 
+circle(10, -25, 16, "färg");
 circle(5, -28, 3, "black");
 circle(15, -28, 3, "black");
 circle(10, -22, 3, "orange");
@@ -155,10 +148,70 @@ function drawPlayer(x, y) {  // function till player
     rectangle(-14, -31, 28, 5, "green")
     rectangle(-9, -43, 18, 14, "green")
     circle(0, -44, 5, "white")
-    restore();
+    restore()
 }
 
 
+function skott() {
+    var skottHastighet = 10;
+
+    if (mouse.left && skjuttid == 0 && antalSkott > 0) {
+        var riktningX = mouse.x - player.x;
+        var riktningY = mouse.y - player.y;
+
+        var avstånd = Math.sqrt(riktningX * riktningX + riktningY * riktningY);
+
+        if (avstånd > 0) {
+            riktningX = riktningX / avstånd * skottHastighet;
+            riktningY = riktningY / avstånd * skottHastighet;
+
+            kulor.push({
+                x: player.x,
+                y: player.y,
+                riktningX: riktningX,
+                riktningY: riktningY,
+                s: 10,
+                c: "white"
+            });
+
+            antalSkott = antalSkott - 1;
+            skjuttid = 25;
+        }
+    }
+
+    for (var i = 0; i < kulor.length; i++) {
+        circle(kulor[i].x, kulor[i].y, kulor[i].s, kulor[i].c);
+
+        kulor[i].x += kulor[i].riktningX;
+        kulor[i].y += kulor[i].riktningY;
+
+        if (kulor[i].x > totalWidth || kulor[i].x < 0 ||
+            kulor[i].y > totalHeight || kulor[i].y < 0) {
+            kulor.splice(i, 1);
+            i--;
+        }
+    }
+
+    if (skjuttid > 0) {
+        skjuttid--;
+    }
+}
+
+
+function kontrolleraTraffar() {
+    for (var i = 0; i < kulor.length; i++) {
+        for (var j = 0; j < level; j++) {
+            if (distance(kulor[i].x, kulor[i].y,
+                enemies[j].x + 10, enemies[j].y + 10) < 30) {
+
+                kulor.splice(i, 1);
+                i--;
+
+                enemies[j].frozen = 180;
+                break;
+            }
+}
+    }}
 
 
 
@@ -181,17 +234,13 @@ rectangle(door.x, door.y, 60, 80, door.color)
 
 if(pause == false) {
 
-drawPlayer(player.x, player.y);
+drawPlayer(player.x, player.y)
 
 
 
 
-if (antalSkott > 0 && mouse.left) {
-    antalSkott = antalSkott - 1;
-}
 
-text(20, 120, 30, "Skott:" + antalSkott, "black");
-
+text(20, 120, 30, "Skott:" + antalSkott, "black")
 
 
 
@@ -200,20 +249,28 @@ while(i < level) { // loop för enemys övr med 1 varje level
 
     drawEnemy(enemies[i].x, enemies[i].y);
 
+if (enemies[i].frozen > 0) {
+    drawEnemy(enemies[i].x, enemies[i].y, "blue");
+} else {
+    drawEnemy(enemies[i].x, enemies[i].y, "white");
+}
 
 
-
+   if (enemies[i].frozen > 0) {
+    enemies[i].frozen = enemies[i].frozen - 1;
+} else {
     if (enemies[i].x < player.x) {
-    enemies[i].x = enemies[i].x + enemies[i].speed;
-}
-if (enemies[i].x > player.x) {
-    enemies[i].x = enemies[i].x - enemies[i].speed;
-}
-if (enemies[i].y < player.y) {
-    enemies[i].y = enemies[i].y + enemies[i].speed;
-}
-if (enemies[i].y > player.y) {
-    enemies[i].y = enemies[i].y - enemies[i].speed;
+        enemies[i].x = enemies[i].x + enemies[i].speed;
+    }
+    if (enemies[i].x > player.x) {
+        enemies[i].x = enemies[i].x - enemies[i].speed;
+    }
+    if (enemies[i].y < player.y) {
+        enemies[i].y = enemies[i].y + enemies[i].speed;
+    }
+    if (enemies[i].y > player.y) {
+        enemies[i].y = enemies[i].y - enemies[i].speed;
+    }
 }
 if (distance(player.x, player.y, enemies[i].x + 10, enemies[i].y + 10) < 30) {
     text(300, 300, 50, "GAME OVER", "red");
@@ -221,7 +278,8 @@ if (distance(player.x, player.y, enemies[i].x + 10, enemies[i].y + 10) < 30) {
 }
   i++; 
 }
-   
+   skott();
+kontrolleraTraffar();
 
 
 
@@ -233,6 +291,7 @@ if (distance(player.x, player.y, gifts[j].x + 30, gifts[j].y + 30) < 30) {
 if (random(1, 4) == 1) {
     antalSkott = antalSkott + 1;
 }
+
         gifts[j].x = random(20, totalWidth - 20);
         gifts[j].y = random(20, totalHeight - 20); }
 
@@ -250,29 +309,8 @@ if(door.color == "green" && distance(player.x, player.y, door.x + 10, door.y + 4
 }
 
 
-if (mouse.left && antalSkott > 0 && skott.skjuten == false) {
-    skott.x = player.x;
-    skott.y = player.y;
-    skott.skjuten = true;
-    antalSkott = antalSkott - 1;
-}
 
-if (skott.skjuten == true) {
-    if (skott.x < mouse.x) {
-        skott.x = skott.x + skott.speed;
-    }
-    if (skott.x > mouse.x) {
-        skott.x = skott.x - skott.speed;
-    }
-    if (skott.y < mouse.y) {
-        skott.y = skott.y + skott.speed;
-    }
-    if (skott.y > mouse.y) {
-        skott.y = skott.y - skott.speed;
-    }
 
-    circle(skott.x, skott.y, 10, "white");
-}
 
 
 if(keyboard.d) {                             // du rör spelaren med wasd tangenterna
@@ -323,7 +361,6 @@ text(1450, 600, 15, "LEAVE GIFT HERE!", "black")
 
 
 }
-
 
 
 
