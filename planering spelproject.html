@@ -76,7 +76,7 @@ var door = {x: 1500, y: 500, color: "Brown"}
 
 
 
-var player = { x: 500, y: 400, size: 20, color: "blue", speed: 5
+var player = { x: 500, y: 400, size: 20, speed: 5
 }
 
 var collectedGifts = 0 
@@ -90,10 +90,6 @@ var lämnaGifts = 0
 
 var pause = false
 
-var målX = 0
-var målY = 0
-
-var skott = {x: player.x, y: player.y, speed: 8, skjuten: false} 
 
 function drawEnemy(x, y) {    // function till enemy
 save()
@@ -183,11 +179,8 @@ while(i < level) { // loop för enemys övr med 1 varje level
 
     drawEnemy(enemies[i].x, enemies[i].y);
 
-if(keyboard.e && skott.skjuten == false) {
-    målX = enemies[i].x
-    målY = enemies[i].y
-    skott.skjuten = true
-}
+
+
 
     if (enemies[i].x < player.x) {
     enemies[i].x = enemies[i].x + enemies[i].speed;
@@ -205,32 +198,10 @@ if (distance(player.x, player.y, enemies[i].x + 10, enemies[i].y + 10) < 30) {
     text(300, 300, 50, "GAME OVER", "red");
     stopUpdate();
 }
-  i++;
+  i++; 
 }
    
-if(skott.skjuten == true) {
-    if(skott.x < målX) {
-        skott.x = skott.x + skott.speed
-    }
-    if(skott.x > målX) {
-        skott.x = skott.x - skott.speed
-    }
 
-    if(skott.y < målY) {
-        skott.y = skott.y + skott.speed
-    }
-    if(skott.y > målY) {
-        skott.y = skott.y - skott.speed
-    }
-}
-
-if(skott.skjuten == false) {
-    skott.x = player.x
-    skott.y = player.y + 30
-}
-
-
-circle(skott.x, skott.y, 8, "white")
 
 
 
