@@ -55,6 +55,10 @@
 //enemy nuddar player= gameover
 
 
+
+
+
+
 var enemies = [{x: 100, y:150, speed: 2, frozen: 0},
              {x: 100, y: 250, speed: 3, frozen: 0},
              {x: 100, y: 400, speed: 3.5, frozen: 0  },
@@ -90,9 +94,12 @@ var lämnaGifts = 0
 
 var pause = false
 
+var gameStarted = false 
+
 var kulor = []
 var skjuttid = 0
 var antalSkott = 0
+
 
 
 function drawEnemy(x, y, färg) {    // function till enemy
@@ -224,6 +231,33 @@ function kontrolleraTraffar() {
 function update() {
     clearScreen()
      fill("grey")
+
+if (gameStarted == false) {
+    fill("lightblue")
+
+    text(500, 150, 50, "CHRISTMAS GAME", "red")
+
+    text(400, 250, 25, "RULES:", "black")
+    text(400, 300, 20, "1. Collect gifts around the map", "black")
+    text(400, 340, 20, "2. Avoid the attackers", "black")
+    text(400, 380, 20, "3. Use snowballs to freeze snowmen", "black")
+    text(400, 420, 20, "4. Bring gifts to the door", "black")
+    text(400, 460, 20, "5. Use 2 gifts to travel through portals", "black")
+
+    text(500, 550, 30, "PRESS SPACE TO START", "green")
+
+    if (keyboard.space) {
+        gameStarted = true
+    }
+    return
+    
+}
+
+
+
+
+
+
     
 rectangle(door.x, door.y, 60, 80, door.color)     
     text(1497, 499, 20, "DOOR", "black")
@@ -333,23 +367,35 @@ if (player.x > totalWidth) {
 if (player.x < 0) {
     player.x = 0;
 }
+if (player.y > totalHeight) {
+    player.y = totalHeight;
+}
+
+if (player.y < 0) {
+    player.y = 0;
+}
 
 rectangle(totalWidth / 2 - 60, 0, 80, 20, "purple")
 rectangle(totalWidth / 2 - 60, totalHeight - 20, 80, 20, "purple")
 
-if (player.y < 20 &&
-    player.x > totalWidth / 2 - 60 &&
-    player.x < totalWidth / 2 + 60) {
-    player.y = totalHeight - 30 }
 
-if (player.y > totalHeight - 20 &&
-    player.x > totalWidth / 2 - 60 &&
-    player.x < totalWidth / 2 + 60) {
-    player.y = 30;
+if (player.y < 20 &&
+    player.x > totalWidth / 2 - 40 &&
+    player.x < totalWidth / 2 + 40 &&
+    collectedGifts >= 2) {
+
+    player.y = totalHeight - 30;
+    collectedGifts = collectedGifts - 2;
 }
 
+if (player.y > totalHeight - 20 &&
+    player.x > totalWidth / 2 - 40 &&
+    player.x < totalWidth / 2 + 40 &&
+    collectedGifts >= 2) {
 
-
+    player.y = 30;
+    collectedGifts = collectedGifts - 2;
+}
 
     
 }// pause slutar
