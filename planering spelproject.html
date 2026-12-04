@@ -160,62 +160,80 @@ function drawPlayer(x, y) {  // function till player
 
 
 function skott() {
-    var skottHastighet = 10;
+    var skottHastighet = 10; // Variabel som bestämmer hur snabbt skottet ska flyga
 
-    if (mouse.left && skjuttid == 0 && antalSkott > 0) {
-        var riktningX = mouse.x - player.x;
-        var riktningY = mouse.y - player.y;
 
+
+     // mouse.left = om vänster musknapp är nedtryckt
+    // skjuttid = tiden som måste gå innan man kan skjuta igen
+    // antalSkott = hur många skott spelaren har kvar
+    if (mouse.left && skjuttid == 0 && antalSkott > 0) { 
+        var riktningX = mouse.x - player.x;   // riktningX = hur långt muspekaren är från spelarens x korrdinat
+        var riktningY = mouse.y - player.y;     // riktningY = hur långt muspekaren är från spelarens y korrdinat
+
+
+
+        // det är en variabel som räknar ut avståndet mellan spelaren och musen
         var avstånd = Math.sqrt(riktningX * riktningX + riktningY * riktningY);
 
         if (avstånd > 0) {
+
+            // gör så riktningen på skottet får rätt hastighet
             riktningX = riktningX / avstånd * skottHastighet;
             riktningY = riktningY / avstånd * skottHastighet;
 
+
+            // lägger till ett till skott i arrayern på spelares x och y korrdinat 
             kulor.push({
                 x: player.x,
                 y: player.y,
                 riktningX: riktningX,
                 riktningY: riktningY,
-                s: 10,
-                c: "white"
+                size: 10,
+                color: "white" 
             });
 
-            antalSkott = antalSkott - 1;
-            skjuttid = 25;
+            antalSkott = antalSkott - 1  // minskar skott med 1
+            skjuttid = 25          //25 bild uppdateringar tills du kan skjutta igen
         }
     }
-
+          // går igenom alla skott i listan
     for (var i = 0; i < kulor.length; i++) {
+
+        // ritar ut skottet
         circle(kulor[i].x, kulor[i].y, kulor[i].s, kulor[i].c);
 
+
+        //flyttar skottet åt dessa riktningar
         kulor[i].x += kulor[i].riktningX;
         kulor[i].y += kulor[i].riktningY;
 
+
+        // skottet försvinner om den går utanför skärmen
         if (kulor[i].x > totalWidth || kulor[i].x < 0 ||
             kulor[i].y > totalHeight || kulor[i].y < 0) {
-            kulor.splice(i, 1);
-            i--;
+            kulor.splice(i, 1); // tar bort skottet
+            i--; 
         }
     }
-
+         // kollar väntetiden
     if (skjuttid > 0) {
-        skjuttid--;
+        skjuttid--; // minskar väntetiden tills du kan skjuta nästa skott
     }
 }
 
-
+// function som kollar om du träffa snögubben
 function kontrolleraTraffar() {
-    for (var i = 0; i < kulor.length; i++) {
-        for (var j = 0; j < level; j++) {
-            if (distance(kulor[i].x, kulor[i].y,
+    for (var i = 0; i < kulor.length; i++) { 
+        for (var j = 0; j < level; j++) {   
+            if (distance(kulor[i].x, kulor[i].y,  //  träffar snögubben när den är tillräkligt nära
                 enemies[j].x + 10, enemies[j].y + 10) < 30) {
 
                 kulor.splice(i, 1);
-                i--;
+                i--;  // tar bort skottet när den träffar snögubben
 
-                enemies[j].frozen = 180;
-                break;
+                enemies[j].frozen = 180;  // stannar snögubben i 180 bild uppdateringar
+                break;  // avslutar loopen när snögubben blir tfäffad
             }
 }
     }}
@@ -232,10 +250,10 @@ function update() {
     clearScreen()
      fill("grey")
 
-if (gameStarted == false) {
-    fill("lightblue")
+if (gameStarted == false) {   
+    fill("lightblue")  // gör backgrunden ljusblå
 
-    text(500, 150, 50, "CHRISTMAS GAME", "red")
+    text(500, 150, 50, "CHRISTMAS GAME", "red") 
 
     text(400, 250, 25, "RULES:", "black")
     text(400, 300, 20, "1. Collect gifts around the map", "black")
@@ -246,10 +264,10 @@ if (gameStarted == false) {
 
     text(500, 550, 30, "PRESS SPACE TO START", "green")
 
-    if (keyboard.space) {
+    if (keyboard.space) {  // om space är tryckt spelet börjar
         gameStarted = true
     }
-    return
+    return  // stoppar resten av spelet från att köras
     
 }
 
